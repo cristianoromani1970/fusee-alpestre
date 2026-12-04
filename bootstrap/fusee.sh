@@ -7,7 +7,7 @@ mkdir -p /etc/fusee-launcher
 wget https://github.com/Smeat/fusee-launcher/archive/refs/heads/master.zip
 unzip -j master.zip -d /etc/fusee-launcher/
 rm -f master.zip
-wget -P /etc/fusee-launcher $PAYLOAD_LATEST_URL
+wget -P /etc/fusee-launcher https://github.com
 
 if compgen -G "/etc/fusee-launcher/hekate*.zip" > /dev/null; then
     unzip /etc/fusee-launcher/hekate*.zip -d /etc/fusee-launcher \
