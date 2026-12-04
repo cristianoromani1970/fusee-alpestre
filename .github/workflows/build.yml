@@ -29,7 +29,8 @@ jobs:
         run: docker build runner -t runner
 
       - name: Get hekate latest release url
-        run: echo "PAYLOAD_LATEST_URL=`curl -sL ${{ matrix.repo }} | jq -r '.assets[].browser_download_url' | grep ${{ matrix.grep }}`" >> $GITHUB_ENV
+        run: echo "PAYLOAD_LATEST_URL=$(curl -sL ${{ matrix.repo }} | jq -r '.assets[].browser_download_url' | grep '${{ matrix.grep }}' | head -n 1)" >> $GITHUB_ENV
+
 
       - name: Make ${{ matrix.payload }} image
         run: >
@@ -50,21 +51,3 @@ jobs:
         with:
           name: ${{ matrix.name }}.img.zip
           path: output
-
-  release:
-    name: Create Github Release
-    needs: build
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Generate release tag
-        id: tag
-        run: |
-          echo "RELEASE_TAG=fusee-alpestre-$(date +"%Y.%m.%d_%H-%M")" >> "$GITHUB_OUTPUT"
-
-      - uses: actions/download-artifact@v4
-
-      - uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ steps.tag.outputs.RELEASE_TAG }}
-          files: |
-            */*
