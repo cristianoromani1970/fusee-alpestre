@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         include:
@@ -39,7 +39,7 @@ jobs:
           -w /runner 
           -e ALPINE_BRANCH=v3.12
           -e ALPINE_MIRROR="http://dl-cdn.alpinelinux.org/alpine" 
-          -e ARCH=armhf
+          -e ARCH=armv7
           -e RUNNER_DEVICE_NAME=mmcblk0
           -e NAME=${{ matrix.name }}
           -e PAYLOAD_LATEST_URL="${{ env.PAYLOAD_LATEST_URL }}"
@@ -54,7 +54,7 @@ jobs:
   release:
     name: Create Github Release
     needs: build
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     steps:
       - name: Generate release tag
         id: tag
