@@ -4,8 +4,7 @@
 apk add --no-cache python3 py3-usb libusb-dev wget
 
 mkdir -p /etc/fusee-launcher
-wget https://github.com -O /etc/fusee-launcher/1.0.zip
-
+wget https://github.com/Smeat/fusee-launcher/archive/refs/heads/master.zip
 unzip -j /etc/fusee-launcher/1.0.zip -d /etc/fusee-launcher/
 rm -f /etc/fusee-launcher/1.0.zip
 
